@@ -30,6 +30,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware'
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -88,23 +89,32 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Static files
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'trade'/'staticfiles'   # collected static files
+
+# Additional static directories (your app static folders)
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, "trade/static"),
+    BASE_DIR / "trade" / "static",  # adjust according to your app name
 ]
-STATIC_ROOT = os.path.join(BASE_DIR, "trade/staticfiles")  # for production (collectstatic)
 
-
-# Media files (user uploads)
+# Media files
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Login/Logout redirects
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'login'
 
+# ✅ WhiteNoise will serve compressed and cached static files
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+WSGI_APPLICATION = 'stationery_website.wsgi.application'
 # ---------------------------
 # Email Settings
 # ---------------------------
