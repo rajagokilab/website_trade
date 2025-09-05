@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Verify OTP{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4" style="background-color:#111;color:#fff;border-radius:20px;">
+                <h4 class="mb-3 text-center" style="color:#a5ff00;">Verify OTP</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="otp" class="form-label">Enter OTP</label>
+                        <input type="text" class="form-control" id="otp" name="otp" placeholder="123456" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100" style="font-weight:800;">Verify</button>
+                </form>
+                {% if error %}
+                <div class="mt-3 p-2 text-danger">{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traco Footer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-black text-white">
+
+<footer class="py-5">
+  <div class="container">
+    <div class="border border-2 border-white rounded p-4">
+      <div class="row g-4 text-white text-center text-md-start">
+
+        <!-- Left Section -->
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <img src="{% static 'images/logo.png' %}" alt="Logo" style="height: 60px;" class="mb-3">
+          <p class="mb-3">Get in Touch</p>
+          <div class="d-flex justify-content-center justify-content-md-start flex-wrap gap-2">
+            <a href="#" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
+              <i class="bi bi-facebook text-black"></i>
+            </a>
+            <a href="#" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
+              <i class="bi bi-twitter text-black"></i>
+            </a>
+            <a href="#" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
+              <i class="bi bi-instagram text-black"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h5 class="fw-semibold">Home</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white text-decoration-none">Trade Investor</a></li>
+            <li><a href="#" class="text-white text-decoration-none">About Us</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Blogs</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Become a Partner</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h5 class="fw-semibold">Information</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white text-decoration-none">Market Explore</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Ready Token</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Main Option</a></li>
+            <li><a href="#" class="text-white text-decoration-none">File Checking</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+          <h5 class="fw-semibold">Resources</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white text-decoration-none">FAQ's</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Blogs</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Docs</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Press Kit</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-12">
+          <h5 class="fw-semibold">Newsletter</h5>
+          {% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+         <form method="post" action="{% url 'subscribe' %}" class="d-flex flex-column flex-sm-row mb-3">
+    {% csrf_token %}
+    <input type="email" name="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Enter your email" required>
+    <button class="btn btn-success fw-semibold" type="submit">Subscribe</button>
+</form>
+          <p class="small">NFT's are Transforming the way Commerce is Transacted.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

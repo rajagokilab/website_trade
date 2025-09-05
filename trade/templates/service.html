@@ -1,0 +1,152 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Financial Layout</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0c0c0c;
+    }
+
+    /* Step section */
+    .step-box {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      color: #ccc;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .step-box:hover {
+      transform: translateY(-5px);
+    }
+    .step-box.active {
+      background: #bfff00;
+      color: #000;
+    }
+    .step-box.active h5,
+    .step-box.active p,
+    .step-box.active a {
+      color: #000 !important;
+    }
+
+    /* Glow circle icons */
+    .glow-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      background: #0c0c0c;
+      position: relative;
+    }
+    .glow-circle::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(191,255,0,0.9) 0%, rgba(12,12,12,0) 70%);
+      transform: translate(-50%, -50%);
+      filter: blur(20px);
+      z-index: -1;
+    }
+    .glow-circle i {
+      font-size: 2rem;
+      color: #bfff00;
+    }
+
+    /* Responsive typography */
+    h4, h5, h6 {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+    }
+    p {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+
+  <!-- Top 3 Steps -->
+  <div class="row g-4 text-center mb-5">
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="step-box h-100">
+        <h5 class="fw-bold text-success">01.</h5>
+        <p class="mb-1 fw-bold">Service For Any</p>
+        <p class="mb-0">Level of Expertise.</p>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="step-box active h-100">
+        <h5 class="fw-bold">02.</h5>
+        <h6 class="fw-bold">Industries Best Practices</h6>
+        <p class="mb-2">
+          We follow the industry's best practices to ensure security, transparency, and performance at every level.
+        </p>
+        <a href="#" class="fw-bold text-decoration-none">Learn More →</a>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 mx-auto">
+      <div class="step-box h-100">
+        <h5 class="fw-bold text-success">03.</h5>
+        <p class="mb-0 fw-bold">Protected By Insurance</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it Works -->
+  <div class="text-center mb-5">
+    <h4 class="fw-bold text-light">How it Works?</h4>
+  </div>
+
+  <div class="row g-4 text-center">
+    <div class="col-12 col-sm-6 col-md-3">
+      <div class="glow-circle">
+        <i class="bi bi-person-check"></i>
+      </div>
+      <h6 class="fw-bold text-light">Apply</h6>
+      <p>Join thousands of traders who trust our platform every day.</p>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+      <div class="glow-circle">
+        <i class="bi bi-clipboard-check"></i>
+      </div>
+      <h6 class="fw-bold text-light">Assessment</h6>
+      <p>Discover your trading style, risk tolerance, and the tools that fit you best.</p>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+      <div class="glow-circle">
+        <i class="bi bi-cash-coin"></i>
+      </div>
+      <h6 class="fw-bold text-light">Get Funded</h6>
+      <p>Trade with our capital and keep up to 90% of the profits.</p>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+      <div class="glow-circle">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
+      <h6 class="fw-bold text-light">Trade & Grow</h6>
+      <p>Scale up with tools, support, and funding that help you grow confidently.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</body>
+</html>

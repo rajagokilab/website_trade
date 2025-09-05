@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}OTP Success{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="alert alert-success p-4" style="border-radius:20px;">
+        ✅ OTP Verified Successfully for <strong>{{ email }}</strong>
+    </div>
+</div>
+{% endblock %}

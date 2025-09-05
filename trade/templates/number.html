@@ -1,0 +1,100 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Financial Layout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { background-color: #0c0c0c; color: white; }
+.container { max-width: 1200px; padding: 0 15px; }
+
+.glow-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vw;
+  max-width: 700px;
+  max-height: 700px;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.number-20 {
+  font-weight: bold;
+  color: white;
+  position: relative;
+  display: inline-block;
+  padding: 10px;
+  font-size: clamp(4rem, 15vw, 10rem);
+}
+
+.number-20::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 200px;
+  max-height: 200px;
+  background: radial-gradient(circle, rgba(180,255,0,0.8) 0%, rgba(12,12,12,1) 70%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(25px);
+}
+
+.sub-text { color: #90ee90; }
+
+img { max-width: 100%; height: auto; }
+
+</style>
+</head>
+<body>
+
+<div class="glow-effect"></div>
+
+<div class="container py-5 text-center">
+
+  <!-- Big 20 -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 d-flex flex-column align-items-center">
+      <h2 class="number-20">20</h2>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 col-md-8 col-lg-6">
+      <p class="fs-6 fs-md-5">
+        20 years of industry expertise, we’ve empowered thousands of traders to take control of their financial future.
+        <span class="sub-text fw-bold">
+          Proven experience with cutting-edge tools to help you trade smarter, faster, and more confidently.
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Three columns -->
+  <div class="row align-items-start g-4">
+    <div class="col-12 col-md-4 text-center text-md-start">
+      <p class="mb-0 sub-text fs-5 fw-bold">Your Trusted</p>
+      <p class="mb-0 sub-text fs-4 fw-bold">Partners of TRACO</p>
+    </div>
+    <div class="col-12 col-md-4 text-center text-md-start">
+      <p class="mb-0 text-light fw-bold">Built on trust. Driven by results.</p>
+      <p class="mb-0 text-light">Your partner in every market move.</p>
+    </div>
+    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+      <img src="{% static 'images/34.png' %}" alt="Financial charts on a phone" class="img-fluid rounded shadow-lg">
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
