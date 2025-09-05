@@ -14,7 +14,7 @@ SECRET_KEY = 'django-insecure-tp0wq%8l-xd9@*h=dg(64n&gt^56-cxb9ao(iu%$4fzu()0)()
 # SECURITY WARNING: don’t run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -66,6 +66,11 @@ DATABASES = {
     }
 }
 
+import dj_database_url
+DATABASES = {
+    'default': dj_database_url.config(default='sqlite:///db.sqlite3')
+}
+
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -88,7 +93,7 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "trade/static"),
 ]
-STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")  # for production (collectstatic)
+STATIC_ROOT = os.path.join(BASE_DIR, "trade/staticfiles")  # for production (collectstatic)
 
 
 # Media files (user uploads)
